@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Geo Weather Adventure</title>
+</head>
+<body>
+    <h1>Geo Weather Adventure</h1>
+
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Explore Weather</button>
+    </form>
+
+    <p><a href="{% url 'history' %}">View search history</a></p>
+</body>
+</html>

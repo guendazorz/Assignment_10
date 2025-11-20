@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search History</title>
+</head>
+<body>
+    <h1>Search History</h1>
+
+    {% if history %}
+        {% for record in history %}
+            <h3>{{ record.continent }} - {{ record.timestamp }}</h3>
+            <ul>
+                {% for item in record.results %}
+                    <li>
+                        {{ item.country }} ({{ item.capital }}) -
+                        {% if item.weather.temperature %}
+                          {{ item.weather.temperature }} °C, {{ item.weather.description }}
+                        {% else %}
+                          Weather unavailable
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No history found.</p>
+    {% endif %}
+
+    <p><a href="{% url 'continent_form' %}">Back to form</a></p>
+</body>
+</html>

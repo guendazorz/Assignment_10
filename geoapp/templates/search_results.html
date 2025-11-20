@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results - {{ continent }}</title>
+</head>
+<body>
+    <h1>Weather in 5 Random Countries from {{ continent }}</h1>
+
+    <table border="1">
+        <tr>
+            <th>Country</th>
+            <th>Capital</th>
+            <th>Population</th>
+            <th>Latitude/Longitude</th>
+            <th>Temperature (°C)</th>
+            <th>Description</th>
+            <th>Status</th>
+        </tr>
+        {% for item in results %}
+        <tr>
+            <td>{{ item.country }}</td>
+            <td>{{ item.capital }}</td>
+            <td>{{ item.population }}</td>
+            <td>{{ item.latlng }}</td>
+            <td>
+                {% if item.weather.temperature != None %}
+                    {{ item.weather.temperature }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+            <td>{{ item.weather.description }}</td>
+            <td>
+                {% if item.weather.success %}
+                    OK
+                {% else %}
+                    Error: {{ item.weather.error }}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{% url 'continent_form' %}">Back to form</a></p>
+    <p><a href="{% url 'history' %}">View search history</a></p>
+</body>
+</html>
